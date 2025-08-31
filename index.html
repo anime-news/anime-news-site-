@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anime News And Update</title>
+  <meta name="description" content="Anime News And Update — এনিমে রিলেটেড আর্টিকেল, ব্রেকিং নিউজ ও আপডেট।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue-50:#f0f6ff;
+      --blue-100:#e1edff;
+      --blue-200:#cfe2ff;
+      --blue-600:#2563eb; /* primary */
+      --blue-700:#1d4ed8; /* hover */
+      --text-900:#0f172a; /* slate-900 */
+      --text-600:#475569; /* slate-600 */
+      --border:#e2e8f0;   /* slate-200 */
+      --white:#ffffff;
+      --shadow:0 8px 20px rgba(2,6,23,.06);
+      --radius:16px;
+      --radius-lg:20px;
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text-900);
+      background:var(--white);
+      line-height:1.6;
+    }
+    a{color:var(--blue-600);text-decoration:none}
+    a:hover{color:var(--blue-700)}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--maxw);margin-inline:auto;padding:0 20px}/* Header */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);
+  backdrop-filter:saturate(180%) blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(from 180deg at 50% 50%, var(--blue-50), var(--blue-200));
+  border:1px solid var(--blue-100);
+  box-shadow:var(--shadow);
+  font-weight:800;color:var(--blue-700)
+}
+.title{font-weight:800;letter-spacing:.3px}
+.title span{color:var(--blue-600)}
+
+/* Desktop nav */
+.links{display:flex;gap:18px;align-items:center}
+.links a{padding:8px 12px;border-radius:999px;color:var(--text-900)}
+.links a:hover{background:var(--blue-50)}
+
+/* Mobile nav (CSS-only) */
+.menu{display:none}
+details.menu{
+  position:relative
+}
+details.menu summary{
+  list-style:none;cursor:pointer;border:1px solid var(--border);padding:8px 12px;border-radius:12px;
+}
+details.menu[open] summary{background:var(--blue-50)}
+details.menu nav{
+  position:absolute;right:0;top:48px;background:var(--white);border:1px solid var(--border);
+  border-radius:12px;box-shadow:var(--shadow);min-width:220px;padding:8px
+}
+details.menu nav a{display:block;padding:10px 12px;border-radius:8px;color:var(--text-900)}
+details.menu nav a:hover{background:var(--blue-50)}
+
+/* Hero */
+.hero{padding:48px 0;background:linear-gradient(180deg,var(--blue-50),#fff)}
+.hero-wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--blue-100);
+  border-radius:999px;padding:6px 10px;box-shadow:var(--shadow);font-size:13px;color:var(--blue-700);font-weight:700}
+.hero h1{font-size:40px;line-height:1.15;margin:14px 0 10px}
+.hero p{color:var(--text-600);margin:0 0 18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--blue-100);
+  background:var(--blue-600);color:#fff;font-weight:600;box-shadow:var(--shadow)}
+.btn:hover{background:var(--blue-700)}
+.btn.secondary{background:#fff;color:var(--blue-700)}
+
+.cover{
+  border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--blue-100);box-shadow:var(--shadow);
+  aspect-ratio:16/10;background:linear-gradient(135deg,var(--blue-100),#fff)
+}
+
+/* Sections */
+section{padding:28px 0}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title h2{margin:0;font-size:22px}
+.section-title a{font-weight:600}
+
+/* Featured */
+.featured{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px
+}
+.card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column
+}
+.card .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--blue-50),var(--blue-200))}
+.card .body{padding:14px 16px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--text-600)}
+.meta .pill{background:var(--blue-50);color:var(--blue-700);padding:2px 8px;border-radius:999px;border:1px solid var(--blue-100)}
+.card h3{margin:8px 0 6px;font-size:18px}
+.excerpt{color:var(--text-600);margin:0 0 10px}
+.readmore{font-weight:600}
+
+/* Grid */
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.grid .card h3{font-size:16px}
+
+/* Categories */
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--blue-100);background:var(--blue-50);color:var(--blue-700);padding:8px 12px;border-radius:999px;font-weight:600}
+
+/* Newsletter */
+.newsletter{background:linear-gradient(180deg,#fff,var(--blue-50));border:1px solid var(--blue-100);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow)}
+.newsletter form{display:flex;gap:10px;flex-wrap:wrap}
+.newsletter input[type=email]{flex:1;min-width:220px;padding:12px 14px;border-radius:12px;border:1px solid var(--border)}
+.newsletter button{padding:12px 16px;border-radius:12px;border:1px solid var(--blue-100);background:var(--blue-600);color:#fff;font-weight:700}
+.newsletter button:hover{background:var(--blue-700)}
+
+/* Footer */
+footer{margin-top:24px;border-top:1px solid var(--border);background:#fff}
+.footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding:28px 0}
+.copyright{border-top:1px solid var(--border);padding:14px 0;color:var(--text-600);font-size:14px}
+
+/* Responsive */
+@media (max-width: 960px){
+  .hero-wrap{grid-template-columns:1fr}
+  .featured{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .links{display:none}
+  .menu{display:block}
+  .footer{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .grid{grid-template-columns:1fr}
+  .footer{grid-template-columns:1fr}
+  .hero h1{font-size:32px}
+}
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header role="banner" aria-label="Primary">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Anime News And Update - Home">
+        <div class="logo" aria-hidden="true">AN</div>
+        <div class="title">Anime <span>News</span> And <span>Update</span></div>
+      </a><nav class="links" aria-label="Primary Navigation">
+    <a href="#news">লেটেস্ট</a>
+    <a href="#reviews">রিভিউ</a>
+    <a href="#features">ফিচার</a>
+    <a href="#guides">গাইড</a>
+    <a href="#about">আমাদের সম্পর্কে</a>
+  </nav>
+
+  <!-- Mobile menu -->
+  <details class="menu">
+    <summary aria-label="Open menu">মেনু</summary>
+    <nav aria-label="Mobile Navigation">
+      <a href="#news">লেটেস্ট</a>
+      <a href="#reviews">রিভিউ</a>
+      <a href="#features">ফিচার</a>
+      <a href="#guides">গাইড</a>
+      <a href="#about">আমাদের সম্পর্কে</a>
+    </nav>
+  </details>
+</div>
+
+  </header>  <!-- Hero -->  <section class="hero">
+    <div class="container hero-wrap">
+      <div>
+        <span class="badge" aria-label="Live">🔵 ব্রেকিং — আজকের হট আপডেট</span>
+        <h1>এনিমে দুনিয়ার খবর, রিভিউ ও নির্ভরযোগ্য আপডেট এক জায়গায়</h1>
+        <p>Anime News And Update হলো আপনার বাংলা এনিমে নিউজ পোর্টাল। রিলিজ ডেট, এপিসোড আপডেট, বক্স অফিস, ইন্টারভিউ সহ আরও অনেক কিছু।</p>
+        <div class="cta">
+          <a class="btn" href="#subscribe">সাবস্ক্রাইব করুন</a>
+          <a class="btn secondary" href="#news">সর্বশেষ আর্টিকেল</a>
+        </div>
+      </div>
+      <div class="cover" role="img" aria-label="Anime themed abstract cover image"></div>
+    </div>
+  </section>  <!-- Featured section -->  <section id="features" class="container">
+    <div class="section-title">
+      <h2>ফিচারড আর্টিকেল</h2>
+      <a href="#">সব দেখুন →</a>
+    </div>
+    <div class="featured">
+      <article class="card">
+        <div class="thumb" aria-hidden="true"></div>
+        <div class="body">
+          <div class="meta">
+            <span class="pill">ফিচার</span>
+            <time datetime="2025-08-30">৩০ আগস্ট ২০২৫</time>
+          </div>
+          <h3><a href="#">ফল ২০২৫ এনিমে সিজন: কোন শোগুলো মিস করলে চলবে না</a></h3>
+          <p class="excerpt">ঘরানা, স্টুডিও ও ট্রেইলার দেখে সাজানো আমাদের কিউরেটেড লিস্ট—শুরু করার জন্য পারফেক্ট গাইড।</p>
+          <a class="readmore" href="#">আরও পড়ুন</a>
+        </div>
+      </article><article class="card">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="body">
+      <div class="meta">
+        <span class="pill">ইন্টারভিউ</span>
+        <time datetime="2025-08-29">২৯ আগস্ট ২০২৫</time>
+      </div>
+      <h3><a href="#">ডিরেক্টর টক: প্রিয় শোনেন সিরিজের পেছনের গল্প</a></h3>
+      <p class="excerpt">স্টোরিবোর্ড থেকে ফাইনাল কাট—এক্সক্লুসিভ কথোপকথনে উঠে এলো প্রডাকশনের নেপথ্য কাহিনি।</p>
+      <a class="readmore" href="#">আরও পড়ুন</a>
+    </div>
+  </article>
+</div>
+
+  </section>  <!-- Latest grid -->  <section id="news" class="container">
+    <div class="section-title">
+      <h2>সর্বশেষ আর্টিকেল</h2>
+      <a href="#">আরও দেখুন →</a>
+    </div>
+    <div class="grid">
+      <!-- Repeatable card item -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true"></div>
+        <div class="body">
+          <div class="meta"><span class="pill">নিউজ</span><time datetime="2025-08-28">২৮ আগস্ট ২০২৫</time></div>
+          <h3><a href="#">জনপ্রিয় সাই-ফাই সিরিজের নতুন সিজনের ঘোষণা</a></h3>
+          <p class="excerpt">অফিশিয়াল টিজারে দেখা মিললো নতুন ভিলেনের—ফ্যানদের উত্তেজনা তুঙ্গে।</p>
+          <a class="readmore" href="#">আরও পড়ুন</a>
+        </div>
+      </article><article class="card">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="body">
+      <div class="meta"><span class="pill">রিভিউ</span><time datetime="2025-08-27">২৭ আগস্ট ২০২৫</time></div>
+      <h3><a href="#">উইকএন্ড মুভি রিভিউ: আবেগ আর অ্যাকশনের পারফেক্ট মিক্স</a></h3>
+      <p class="excerpt">ক্যারেক্টার ডেভেলপমেন্ট ও ভিজ্যুয়াল স্টাইল নিয়ে বিশ্লেষণ।</p>
+      <a class="readmore" href="#">আরও পড়ুন</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="thumb" aria-hidden="true"></div>
+    <div class="body">
+      <div class="meta"><span class="pill">গাইড</span><time datetime="2025-08-26">২৬ আগস্ট ২০২৫</time></div>
+      <h3><a href="#">নতুনদের জন্য টপ ১০ স্টার্টার এনিমে</a></h3>
+      <p class="excerpt">ঘরানা অনুযায়ী সাজানো—শুরুটা হোক সহজ ও মজার।</p>
+      <a class="readmore" href="#">আরও পড়ুন</a>
+    </div>
+  </article>
+</div>
+
+  </section>  <!-- Categories -->  <section class="container" id="reviews">
+    <div class="section-title">
+      <h2>ক্যাটাগরি</h2>
+      <a href="#">সব ক্যাটাগরি →</a>
+    </div>
+    <div class="chips" role="list">
+      <a class="chip" role="listitem" href="#">নিউজ</a>
+      <a class="chip" role="listitem" href="#">রিভিউ</a>
+      <a class="chip" role="listitem" href="#">ফিচার</a>
+      <a class="chip" role="listitem" href="#">ইন্টারভিউ</a>
+      <a class="chip" role="listitem" href="#">গাইড</a>
+      <a class="chip" role="listitem" href="#">ইন্ডাস্ট্রি</a>
+    </div>
+  </section>  <!-- Newsletter -->  <section class="container" id="subscribe" aria-labelledby="newsletter-title">
+    <div class="newsletter">
+      <h2 id="newsletter-title">নিউজলেটার সাবস্ক্রাইব</h2>
+      <p class="excerpt">সপ্তাহে একবার—শুধু বেস্ট কনটেন্ট। স্প্যাম নয়, প্রতিশ্রুতি।</p>
+      <form action="#" method="post">
+        <label for="email" class="sr-only">ইমেইল</label>
+        <input id="email" type="email" name="email" placeholder="আপনার ইমেইল লিখুন" required />
+        <button type="submit">সাবস্ক্রাইব</button>
+      </form>
+    </div>
+  </section>  <!-- Footer -->  <footer role="contentinfo">
+    <div class="container footer">
+      <div>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">AN</div>
+          <div class="title">Anime <span>News</span> And <span>Update</span></div>
+        </div>
+        <p class="excerpt" style="margin-top:8px">বাংলা ভাষার এনিমে নিউজ পোর্টাল—বিশ্বাসযোগ্য তথ্য ও আপডেট।</p>
+      </div>
+      <div>
+        <h4>সাইটম্যাপ</h4>
+        <nav aria-label="Footer Navigation">
+          <a href="#news">লেটেস্ট</a><br/>
+          <a href="#reviews">রিভিউ</a><br/>
+          <a href="#features">ফিচার</a><br/>
+          <a href="#guides">গাইড</a><br/>
+        </nav>
+      </div>
+      <div>
+        <h4>সোশ্যাল</h4>
+        <p class="excerpt">টুইটার, ফেসবুক, ইউটিউব লিঙ্ক যোগ করুন।</p>
+      </div>
+    </div>
+    <div class="container copyright">
+      © <span id="year">2025</span> Anime News And Update — সর্বস্বত্ব সংরক্ষিত।
+    </div>
+  </footer>  <!-- (Optional) small helper for year; safe even if JS is disabled --><noscript></noscript>
+
+  <script>
+    (function(){
+      var y=document.getElementById('year');
+      if(y){ y.textContent=new Date().getFullYear(); }
+    })();
+  </script>  <!-- Accessibility helper -->  <style>
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style></body>
+</html>
